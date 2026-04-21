@@ -2,15 +2,18 @@ import io
 import re
 import docx
 import pandas as pd
+import pandas_gbq
 from google.cloud import storage
 
 def get_files_in_folder(bucket_name, folder_prefix):
-    """Recupera la lista di tutti i file .docx in una cartella GCS."""
+    """Recupera la lista di tutti i file .pdf in una cartella GCS."""
     storage_client = storage.Client()
     bucket = storage_client.bucket(bucket_name) 
     blobs = bucket.list_blobs(prefix=folder_prefix)
-    return [blob for blob in blobs if blob.name.endswith('.docx')]
+    # return [blob for blob in blobs if blob.name.endswith('.docx')] versione V0
+    return [blob for blob in blobs if blob.name.endswith('.pdf')]
 
+# utilizzata solo nella versione V0
 def extract_text_from_docx(blob):
     """Scarica e estrae il testo da un file Word su GCS."""
     content = blob.download_as_bytes() 
@@ -94,12 +97,14 @@ def save_df_to_bigquery(df, project_id, dataset_id, table_id):
     destination_table = f"{dataset_id}.{table_id}"
     
     try:
-        df.to_gbq(
+        pandas_gbq.to_gbq(
+            df, # Il dataframe ora viene passato come primo argomento
             destination_table=destination_table,
             project_id=project_id,
-            if_exists='replace'
+            if_exists='replace',
+            progress_bar=False # Comodo per non intasare i log durante la pipeline
         )
-        print(f"Successo: La tabella {destination_table} è stata UPDATATA.")
+        print(f"Successo: La tabella {destination_table} è stata aggiornata.")
         
     except Exception as e:
         print(f"Errore durante il caricamento su BigQuery: {e}")
