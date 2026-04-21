@@ -1,0 +1,13 @@
+# Gestione Ambiente e Google Cloud
+google-cloud-storage
+google-cloud-aiplatform
+google-cloud-bigquery
+python-dotenv
+
+# Elaborazione Documenti
+python-docx
+
+# Manipolazione Dati ed Excel
+pandas
+pandas-gbq
+xlsxwriter
