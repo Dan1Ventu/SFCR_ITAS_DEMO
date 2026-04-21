@@ -3,6 +3,7 @@ google-cloud-storage
 google-cloud-aiplatform
 google-cloud-bigquery
 python-dotenv
+gcsfs
 
 # Elaborazione Documenti
 python-docx
@@ -11,6 +12,7 @@ python-docx
 pandas
 pandas-gbq
 xlsxwriter
+openpyxl
 
-# Interfaccia Web Streamlit
+# Interfaccia Web
 streamlit
