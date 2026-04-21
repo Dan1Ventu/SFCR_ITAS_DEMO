@@ -183,6 +183,8 @@ Se tutti i punti sono conformi, restituisci un array con un singolo oggetto dove
         save_df_to_bigquery(df_final, PROJECT_ID, DATASET_ID, TABLE_ID)
         save_excel_to_gcs(df, BUCKET_NAME, OUTPUT_EXCEL_PATH)
         print(f"Processo completato. File salvato in {OUTPUT_EXCEL_PATH}")
+        return df
+    return None
 
 if __name__ == "__main__":
     run_batch_compliance_audit()

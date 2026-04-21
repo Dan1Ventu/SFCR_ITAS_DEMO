@@ -11,3 +11,6 @@ python-docx
 pandas
 pandas-gbq
 xlsxwriter
+
+# Interfaccia Web Streamlit
+streamlit
