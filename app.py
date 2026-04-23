@@ -68,7 +68,7 @@ if st.button("Avvia Compliance Audit", type="primary", icon="🚀"):
         if df_risultati is not None:
             # Svuota il contenitore di caricamento e mostra il successo
             status_text.empty() 
-            st.success("🎉 Processo completato con successo! I risultati sono salvati su BigQuery e GCS.")
+            st.success("🎉 Processo completato con successo!")
             
             # Bottone di Download Excel
             excel_file = to_excel(df_risultati)
