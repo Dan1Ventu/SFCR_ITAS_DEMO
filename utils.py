@@ -101,7 +101,7 @@ def save_df_to_bigquery(df, project_id, dataset_id, table_id):
             df, # Il dataframe ora viene passato come primo argomento
             destination_table=destination_table,
             project_id=project_id,
-            if_exists='replace',
+            if_exists='append',
             progress_bar=False # Comodo per non intasare i log durante la pipeline
         )
         print(f"Successo: La tabella {destination_table} è stata aggiornata.")

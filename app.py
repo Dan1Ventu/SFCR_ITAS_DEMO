@@ -4,7 +4,8 @@ import os
 import pandas as pd
 from google.cloud import storage
 from dotenv import load_dotenv
-from main_self_correction_callback import run_batch_compliance_audit
+# from main_self_correction_callback import run_batch_compliance_audit
+from main_self_correction_callback_v2 import run_batch_compliance_audit
 
 # Carica le variabili d'ambiente per il bucket GCS
 load_dotenv()
