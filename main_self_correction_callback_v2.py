@@ -13,6 +13,7 @@ load_dotenv()
 # Configurazione environment
 PROJECT_ID = os.getenv("GCP_PROJECT_ID") 
 LOCATION = os.getenv("GCP_LOCATION") 
+GOOGLE_GENAI_USE_VERTEXAI = os.getenv("GOOGLE_GENAI_USE_VERTEXAI")
 BUCKET_NAME = os.getenv("GCS_BUCKET_NAME") 
 INPUT_FOLDER = os.getenv("GCS_INPUT_FOLDER") # "POC_Itas_SFCR/Input_File_PDF/"
 INPUT_RULES = os.getenv("GCS_INPUT_EXCEL_RULE") #POC_Itas_SFCR/Input_Excel_Normativa/Regole Test.xlsx 
@@ -31,6 +32,7 @@ def run_batch_compliance_audit(progress_callback=None):
 
     # Inizializzazione Client Unificato
     client = genai.Client(
+        vertexai=GOOGLE_GENAI_USE_VERTEXAI,
         project=PROJECT_ID, 
         location=LOCATION,
         http_options=HttpOptions(api_version="v1")
